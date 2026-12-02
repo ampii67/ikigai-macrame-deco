@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eee6d8">
+  <title>Todo el catálogo · Ikigai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-page="todo">
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">i</span><span class="brand-copy"><strong>ikigai</strong><small>MACRAMÉ Y DECO</small></span></a>
+    <nav class="top-nav" aria-label="Navegación principal"><a href="index.html">Inicio</a><a href="macrame.html" target="_blank" rel="noopener">Macramé</a><a href="kraft.html" target="_blank" rel="noopener">Kraft</a><a class="active" href="todo.html">Todo</a></nav>
+    <div class="header-actions"><span class="admin-status" id="adminStatus" hidden>ADMIN · MARINA</span><button class="admin-login" id="adminButton" type="button" aria-label="Ingresar como administradora" title="Acceso administrador"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3M5.5 10h13v10h-13zM12 14v2"/></svg></button><button class="logout-button" id="logoutButton" type="button" hidden>Salir</button></div>
+  </header>
+  <main class="catalog-main section-wrap">
+    <div class="catalog-heading"><div><p class="eyebrow"><span></span> TODAS LAS PIEZAS</p><h1>Todo el <em>catálogo.</em></h1><p class="catalog-intro">Todas las creaciones de Ikigai, reunidas en un solo lugar.</p></div><img class="catalog-hero-image" src="assets/todo.jpg" alt="Selección de objetos artesanales de Ikigai"><a class="back-link" href="index.html">← Volver al inicio</a></div>
+    <div class="admin-tools" id="adminTools" hidden><p>Vista completa del catálogo: las piezas de Macramé y Kraft aparecen automáticamente acá. Para agregar una nueva, entrá en su categoría.</p></div>
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+  </main>
+  <footer class="site-footer"><a class="footer-brand" href="index.html">ikigai<span>.</span></a><p>Macramé y deco · Hecho a mano</p><span>© <span id="currentYear"></span> Ikigai</span></footer>
+  <dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle"><form class="login-form" id="loginForm"><button class="dialog-close" id="closeLogin" type="button" aria-label="Cerrar">×</button><span class="dialog-flower">✳</span><p class="eyebrow">ACCESO PRIVADO</p><h2 id="loginTitle">Hola, Marina.</h2><p>Ingresá tu contraseña para administrar el catálogo.</p><label for="adminPassword">Contraseña</label><input id="adminPassword" name="password" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Ingresá tu contraseña" required><p class="login-error" id="loginError" role="alert" hidden>La contraseña no es correcta. Intentá nuevamente.</p><button class="primary-button" type="submit">Ingresar <span>→</span></button></form></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

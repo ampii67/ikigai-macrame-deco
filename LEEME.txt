@@ -1,0 +1,83 @@
+IKIGAI · MACRAMÉ Y DECO
+Versión con catálogo compartido, fotos y permisos de administración.
+
+ESTRUCTURA
+- public/index.html: inicio y accesos a las colecciones.
+- public/macrame.html: productos de Macramé.
+- public/kraft.html: productos de Kraft.
+- public/todo.html: todos los productos de ambas categorías.
+- public/styles.css y public/app.js: diseño y funcionamiento de la web.
+- public/assets/: imágenes de portada de cada categoría.
+- netlify/functions/catalog.mjs: API privada que comprueba la contraseña al modificar el catálogo.
+- supabase/schema.sql: estructura de la base de datos y almacenamiento de fotos.
+- netlify.toml: configuración de publicación y función del servidor.
+
+QUÉ SE CORRIGIÓ
+1. El nombre correcto de la categoría ahora es Kraft en toda la web.
+2. Las tarjetas de Macramé, Kraft y Todo muestran imágenes relacionadas con cada categoría.
+3. Sin iniciar sesión, los visitantes solamente pueden navegar y ver el catálogo. No aparecen botones para agregar, editar ni eliminar productos.
+4. La función del servidor comprueba la contraseña para cada operación de administración; ocultar los botones no es la única protección.
+5. Todo muestra automáticamente todos los registros de Macramé y Kraft desde la misma base de datos. No hay que cargar un producto dos veces.
+6. Las fotos se suben al almacenamiento compartido y se muestran desde cualquier dispositivo.
+
+IMPORTANTE: PARA QUE EL ENLACE SEA UNIVERSAL
+Los archivos ya están preparados para publicarse, pero no puedo crear una dirección pública dentro de una cuenta de Netlify/Supabase que no es tuya. Para conseguir el enlace universal hay que completar una sola vez la configuración de abajo. Cuando Netlify termine de publicar, te dará una dirección https://...netlify.app que funciona en celulares, tablets y computadoras.
+
+PASO 1 · CREAR LA BASE DE DATOS Y EL ESPACIO PARA FOTOS
+1. Entrá en https://supabase.com/ y creá un proyecto.
+2. En tu proyecto, abrí SQL Editor > New query.
+3. Copiá y ejecutá todo el contenido de supabase/schema.sql.
+4. En Project Settings > API Keys, copiá el Project URL y creá/copíá una Secret key (no una Publishable key). Si tu proyecto todavía solo muestra la clave antigua service_role, también podés usarla. La clave secreta es privada: no la publiques ni la pegues en un archivo HTML o JavaScript.
+
+PASO 2 · PUBLICAR EL SITIO Y LA FUNCIÓN DE ADMINISTRACIÓN
+1. Subí el contenido de esta carpeta a un repositorio de GitHub.
+2. En https://app.netlify.com/ elegí Add new site > Import an existing project y conectá ese repositorio.
+3. Netlify leerá netlify.toml. La carpeta de publicación es public y la función del servidor está en netlify/functions.
+4. En la configuración del sitio de Netlify, abrí Environment variables y agregá estas tres variables. Asegurate de que su alcance incluya Functions:
+   - SUPABASE_URL = el Project URL de Supabase.
+   - SUPABASE_SECRET_KEY = la clave secreta (secret key) de Supabase. Si tu proyecto solo muestra la clave antigua service_role, también se acepta como alternativa.
+   - ADMIN_PASSWORD = 7908
+5. Guardá las variables y hacé un nuevo deploy (Deploys > Trigger deploy > Deploy site).
+
+PASO 3 · COMPARTIR EL ENLACE
+Netlify mostrará una URL terminada en netlify.app. Esa es la dirección pública que podés compartir por WhatsApp, Instagram o cualquier navegador. No depende de la computadora donde se programó.
+
+CÓMO USAR EL CATÁLOGO
+- Visitantes: entran y solamente ven los productos.
+- Marina: toca el candado, ingresa 7908 y verá “Hola Marina”.
+- Para agregar: entrar en Macramé o Kraft y tocar “Agregar producto”. Completar los datos, elegir una foto y tocar “OK · Guardar”.
+- Para editar o eliminar: usar “Editar” sobre el producto.
+- Todo se actualiza automáticamente porque muestra los registros de ambas categorías.
+- Para terminar: tocar “Salir”.
+
+SEGURIDAD
+La contraseña se valida en la función del servidor y no está escrita en el código visible de la página. Tras ingresar, se guarda un token firmado por hasta cuatro horas; así las otras pestañas reconocen el modo administrador sin guardar la contraseña. Las operaciones de guardado y borrado se rechazan en el servidor si el token no es válido. La clave secreta (o la clave service_role antigua) solo debe guardarse como variable privada en Netlify. Cambiá ADMIN_PASSWORD en Netlify cuando quieras usar otra contraseña.
+
+PRUEBA LOCAL
+Para probar también la función del servidor en tu computadora, instalá Netlify CLI y ejecutá `netlify dev` desde esta carpeta, después de haber configurado las variables de entorno. Abrir public/index.html con doble clic no inicia la función ni conecta la base de datos.
+
+OPCIONES GRATUITAS PARA EL ENLACE UNIVERSAL (ACTUALIZADO: DICIEMBRE DE 2026)
+
+RECOMENDADA PARA ESTE PROYECTO: NETLIFY + SUPABASE
+- Netlify publica la web y ejecuta la función privada que protege el acceso de Marina.
+- Supabase guarda los productos y las fotografías compartidas.
+- Ambos ofrecen planes gratuitos con límites. Netlify Free tiene un cupo mensual de créditos con límite duro; si se agota, se detiene el uso medido hasta el siguiente ciclo o un cambio de plan. Consultá los límites antes de depender del sitio.
+- Supabase Free incluye 500 MB de base de datos y 1 GB de almacenamiento de archivos, pero puede pausar un proyecto por poca actividad durante una semana. Los datos se conservan y se puede restaurar desde el panel.
+- El enlace gratuito será del tipo https://nombre-elegido.netlify.app. No hace falta comprar un dominio propio.
+
+PUBLICACIÓN RECOMENDADA:
+1. Creá un repositorio en GitHub y subí la carpeta completa del proyecto (no solamente la carpeta public).
+2. En Netlify, elegí Add new site / Import an existing project y conectá ese repositorio.
+3. Netlify debe detectar netlify.toml. Confirmá que el directorio publicado sea public y que la función esté en netlify/functions.
+4. Configurá SUPABASE_URL, SUPABASE_SECRET_KEY y ADMIN_PASSWORD como variables privadas del sitio en Netlify. No pongas la clave secreta en HTML, CSS ni JavaScript.
+5. Ejecutá el SQL de supabase/schema.sql en el proyecto Supabase.
+6. Hacé el deploy. La dirección *.netlify.app será pública y funcionará desde celulares, tablets y computadoras.
+
+OTRA OPCIÓN GRATUITA: CLOUDFLARE PAGES + SUPABASE
+Cloudflare Pages sirve archivos estáticos y admite Pages Functions, con límites gratuitos. Para usarlo con este proyecto habría que adaptar netlify/functions/catalog.mjs a Cloudflare Pages Functions; no alcanza con subir la carpeta public. El dominio gratuito es *.pages.dev.
+
+PUBLICACIÓN ESTÁTICA SOLAMENTE
+Una web estática puede publicarse gratis en servicios de páginas estáticas, pero no tendrá el inicio de sesión protegido ni el guardado compartido de productos que necesita Ikigai. No uses esa modalidad para reemplazar la versión completa.
+
+IMPORTANTE SOBRE LAS CUENTAS Y EL COSTO
+Los planes gratis tienen límites y condiciones que pueden cambiar. Revisá la pantalla de uso y facturación de cada servicio. No ingreses una tarjeta ni habilites recargas automáticas si tu objetivo es mantener el proyecto sin costo.
